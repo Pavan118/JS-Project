@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background:  linear-gradient(135deg, #43cea2, #185a9d);  /* Deep blue gradient */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+
+        #loginFormBtn {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        #loginHeading {
+            margin-bottom: 20px;
+            color:  #185a9d;
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #email, #password {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        #email:focus, #password:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 8px rgba(102,126,234,0.5);
+        }
+
+        #btn2 {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            margin-top: 10px;
+        }
+
+        #btn2:hover {
+            background: #556cd6;
+            transform: scale(1.05);
+        }
+
+        #loginFormBtn p {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        #loginFormBtn a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        #loginFormBtn a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 500px) {
+            #loginFormBtn {
+                padding: 20px;
+                width: 90%;
+            }
+
+            #email, #password, #btn2 {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            #loginHeading {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form id="loginFormBtn">
+        <h2 id="loginHeading">Login to Your Account</h2>
+        <input type="email" id="email" placeholder="Enter a Mail" required><br><br>
+        <input type="password" id="password" placeholder="Enter a Password" required><br><br>
+        <button id="btn2">Login</button>
+        <p>Don't have an account? <a href="index.html">Sign up</a></p>
+    </form>
+
+    <script>
+        let mailInp = document.getElementById("email");
+        let passInp = document.getElementById("password");
+        const loginFormBtn = document.getElementById("loginFormBtn");
+
+        let allUsers = JSON.parse(localStorage.getItem("allUsers")) || [];
+
+        loginFormBtn.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            let mailInpVal = mailInp.value.trim();
+            let passInpVal = passInp.value.trim();
+
+            if (mailInpVal === "" || passInpVal === "") {
+                return alert("Please fill all fields");
+            }
+
+            const userFound = allUsers.find(
+                (person) => person.email === mailInpVal && person.pass === passInpVal
+            );
+
+            console.log(userFound);
+            if (userFound) {
+                localStorage.setItem("loggedInUser", JSON.stringify(userFound));
+                alert("Login successful!");
+                location.href = "./dashboard.html";
+            } else {
+                alert("No user found. Please register first.");
+                location.href = "./login.html";
+            }
+        });
+    </script>
+</body>
+</html>

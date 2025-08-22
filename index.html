@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #43cea2, #185a9d);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    #signupForm {
+        background-color: #fff;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 400px;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    #signupForm input {
+        width: 100%;
+        padding: 12px 15px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 16px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    #signupForm input:focus {
+        border-color: #43cea2;
+        outline: none;
+        box-shadow: 0 0 8px rgba(67,206,162,0.6);
+    }
+
+    #registerBtn {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: #43cea2;
+        color: white;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+        margin-top: 10px;
+    }
+
+    #registerBtn:hover {
+        background: #38b593;
+        transform: scale(1.05);
+    }
+
+    #signupForm p {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    #signupForm a {
+        color: #185a9d;
+        text-decoration: none;
+    }
+
+    #signupForm a:hover {
+        text-decoration: underline;
+    }
+    #formHeading {
+        margin-bottom: 20px;
+        color: #185a9d;
+        font-size: 24px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    @media (max-width: 500px) {
+        #signupForm {
+            padding: 20px;
+            width: 90%;
+        }
+
+        #signupForm input,
+        #registerBtn {
+            font-size: 14px;
+            padding: 10px;
+        }
+    }
+</style>
+
+</head>
+<body>
+
+    <form class="form-box" id="signupForm">
+        <h2 id="formHeading">Create Your Account</h2>
+        <input type="text" id="name" placeholder="Enter a Name">
+        <input type="email" id="email" placeholder="Enter a Mail">
+        <input type="password" id="password" placeholder="Enter Strong Password">
+        <button type="submit" id="registerBtn">Register</button>
+        <p>Already have an account? <a href="login.html">Login</a></p>
+    </form>
+
+    <script>
+        let nameInp = document.getElementById("name");
+        let mailInp = document.getElementById("email");
+        let passInp = document.getElementById("password");
+        const signUpForm = document.getElementById("signupForm");
+
+        signUpForm.addEventListener("submit", (e) => {
+            e.preventDefault(); 
+
+            let nameInpVal = nameInp.value.trim();
+            let mailInpVal = mailInp.value.trim();
+            let passInpVal = passInp.value.trim();
+
+            if (nameInpVal === "" || mailInpVal === "" || passInpVal === "") {
+                return alert("Please fill all fields");
+            }
+
+            let allUsers = JSON.parse(localStorage.getItem("allUsers")) || [];
+
+            const details = {
+                name: nameInpVal,
+                email: mailInpVal,
+                pass: passInpVal
+            };
+
+            allUsers.push(details);
+            localStorage.setItem("allUsers", JSON.stringify(allUsers));
+            location.href="./login.html";
+
+            alert("Registered successfully!");
+            // Optionally clear inputs
+            nameInp.value = "";
+            mailInp.value = "";
+            passInp.value = "";
+        });
+    </script>
+</body>
+</html>

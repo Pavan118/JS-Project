@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      table {
+        width: 100%;
+        background-color: lightblue;
+        border-collapse: collapse;
+      }
+      th,td {
+        padding: 10px;
+        border: 1px solid black;
+      }
+      
+    </style>
+  </head>
+  <body>
+    <p>Cart</p>
+    <table>
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Name</th>
+          <th>Image</th>
+          <th>Price</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <h2 id="totalPrice"></h2>
+    <button id="checkout">CheckOut</button>
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        let allCartItems = JSON.parse(localStorage.getItem("allCartItems"));
+        console.log(allCartItems);
+        const tbodyTag = document.querySelector("tbody");
+        let allPrice=0;
+        allCartItems.forEach((item, index) => {
+            allPrice+=item.price;
+            tbodyTag.innerHTML+= `<tr>
+                    <td>${index + 1}</td>
+                    <td>${item.title}</td>
+                    <td><img src=${item.image} width="80"/></td>
+                    <td>${item.price}</td>
+                    <td><button onClick="">Delete</button></td>
+                    </tr>
+                `;
+        });
+        let totalPrice=document.getElementById("totalPrice")
+        totalPrice.innerHTML=`Total: ${allPrice}rs`
+        console.log(allPrice);
+    });
+    let checkout=document.getElementById("checkout")
+    checkout.addEventListener("click",()=>{
+        // alert("Payment done successfully!!!")
+        window.open("success.html","_blank")
+    })
+
+    </script>
+  </body>
+</html>

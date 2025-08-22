@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Dashboard with Carousel</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { background: linear-gradient(135deg, #f5f7fa, #c3cfe2); min-height: 100vh; overflow-x: hidden; }
+
+        nav {
+            position: sticky;
+            height: 10vh;
+            top: 0;
+            background: #2c3e50;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            flex-wrap: wrap;
+            z-index: 1000;
+        }
+        .nav-left { display: flex; align-items: center; gap: 10px; }
+        .nav-left img { width: 40px; }
+
+        .nav-right { display: flex; align-items: center; gap: 15px; position: relative; }
+        .nav-right a, .nav-right span { color: white; text-decoration: none; cursor: pointer; font-weight: bold; }
+
+        #menuToggle { display: none; flex-direction: column; cursor: pointer; }
+        #menuToggle div { width: 25px; height: 3px; background-color: white; margin: 4px 0; }
+        #profileIcon{
+            color: white;
+        }
+        .dropdown {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background-color: white;
+            color: black;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            display: none;
+            flex-direction: column;
+            min-width: 150px;
+        }
+        .dropdown span, .dropdown button {
+            padding: 10px;
+            cursor: pointer;
+            text-align: left;
+            background: white;
+            border: none;
+        }
+        .dropdown button:hover { background-color: #f0f0f0; }
+
+        @media (max-width: 768px) {
+            .nav-right { display: none; flex-direction: column; align-items: flex-start; background: #2c3e50; width: 100%; margin-top: 10px; padding: 10px; }
+            .nav-right.active { display: flex; }
+            #menuToggle { display: flex; }
+        }
+
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+            
+        }
+        .slides img {
+            min-width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 40%;
+            left: 30%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-align: center;
+            background: rgba(0,0,0,0.5);
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .carousel-overlay h2 { font-size: 42px; margin-bottom: 10px; }
+        .carousel-overlay p { font-size: 18px; }
+        .carousel-overlay button {
+            margin-top: 15px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .carousel-overlay button:hover { background: #1e8449; }
+
+        @media (max-width: 768px) {
+            .carousel-overlay { display: none; }
+        }
+        #aboutSection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;         
+  padding: 40px 5%;
+  gap: 40px;
+ 
+}
+
+#aboutSection img {
+  flex: 1;                  
+  max-width: 600px;
+  width: 100%;               
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+#aboutSection .about-text {
+  flex: 1;
+  max-width: 600px;
+  width: 100%;               
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+        @media (max-width: 768px) {
+      #aboutSection {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 5%;
+      gap: 40px;
+      background: #fff;          
+    }
+
+    #aboutSection img {
+      flex: 1;                  
+      max-width: 600px;
+      width: 100%;               
+      height: auto;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    #aboutSection .about-text {
+      flex: 1;
+      max-width: 600px;
+      width: 100%;               
+      font-size: 16px;
+      line-height: 1.6;
+      text-align: justify;
+    }
+  }
+
+
+        .parentCards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 10px 20px;
+        }
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 10px;
+        }
+        .card img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+        }
+        .card p { font-weight: bold; margin: 10px 0; }
+        .card button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .contact-section {
+  background-color: #f3f7f9;
+  padding: 50px 20px;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: auto;
+  gap: 40px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 280px;
+}
+
+.contact-info h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.contact-info p {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.social-links {
+  margin-top: 20px;
+}
+
+.social-links a img {
+  width: 30px;
+  margin-right: 15px;
+  transition: transform 0.3s ease;
+}
+
+.social-links a img:hover {
+  transform: scale(1.1);
+}
+
+.contact-form {
+  flex: 1;
+  min-width: 300px;
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.contact-form button {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.contact-form button:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+  }
+}
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-left">
+        <img src="logo.avif" alt="Logo">
+        <h3>ShopNest</h3>
+    </div>
+    <div id="menuToggle">
+        <div></div><div></div><div></div>
+    </div>
+    <div class="nav-right">
+        <a href="#homeSection">Home</a>
+        <a href="#aboutSection">About</a>
+        <a href="#productSection">Products</a>
+        <a href="#contactSection">Contact</a>
+        <span id="cartIcon">🛒<sup id="cartCount">0</sup></span>
+        <span id="profileIcon"><ion-icon name="person-circle-outline" style="width: 20px; height: 20px;"></ion-icon></span>
+        <div class="dropdown" id="profileDropdown">
+            <span id="profileName" style="color: black;"></span>
+            <button onclick="logoutUser()">Logout</button>
+        </div>
+    </div>
+</nav>
+
+<div id="homeSection" class="carousel section">
+    <div class="slides">
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1920" alt="Shopping">
+        <img src="https://img.freepik.com/premium-photo/hallway-modern-electronics-store_808280-2288.jpg" alt="Electronics">
+        <img src="https://png.pngtree.com/thumb_back/fh260/background/20210903/pngtree-clothing-store-casual-fashion-mens-photography-photos-with-pictures-image_796891.jpg" alt="Fashion">
+        <img src="https://images.unsplash.com/photo-1667419941781-467523673d82?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Jewellery">
+    </div>
+    <div class="carousel-overlay" data-aos="fade-down">
+        <h2 id="welcomeUser">Welcome to MyShop</h2>
+        <p>Buy Products, Save Money – Discover amazing deals tailored for you!</p>
+        <button onclick="location.href='#productSection'">Explore Products</button>
+    </div>
+</div>
+
+<div id="aboutSection" class="section">
+    <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce" alt="About" data-aos="fade-right">
+    <div class="about-text" data-aos="fade-left">
+        <h2 style="text-align: center;">About Our Products</h2><br>
+        <p>MyShop is your one-stop destination for high-quality products across categories. Our platform connects buyers with the best deals available, delivering value and convenience right to your fingertips.</p><br>
+        <p><b>A local deals finder website helps users discover discounts, offers, and promotions from businesses in their geographic area. These websites often feature a variety of deals on products, services, and experiences, making it easier for consumers to save money and explore their community.</b> </p><br>
+        <p>The demand for local deals and coupons remains strong, making these websites valuable resources for both consumers and local businesses. With the continued growth of online shopping and location-based services, these platforms are likely to further innovate and integrate with other digital tools, offering even more personalized and convenient ways to discover local savings.</p><br>
+        <p>Local deals finder websites are online platforms dedicated to helping users discover discounts, coupons. Accessing exclusive discounts and offers helps consumers save money on a variety of products and services.They serve as intermediaries between local businesses and consumers, facilitating connections and promoting commerce within communities. </p>
+    </div>
+</div>
+
+<div id="productSection" class="section" data-aos="fade-up">
+    <h2 style="text-align: center; margin-bottom: 20px;">Our Products</h2>
+    <div id="productCardsContainer" class="parentCards"></div>
+</div>
+<br><br>
+<section id="contactSection" class="contact-section">
+  <div class="contact-container">
+    <!-- Contact Information -->
+    <div class="contact-info">
+      <h2>Contact Us</h2>
+      <p><strong>Address:</strong> MyShop Pvt Ltd, 1234 Market Street, Hyderabad, Telangana, 500081, India</p>
+      <p><strong>Phone:</strong> +91 98765 43210</p>
+      <p><strong>Email:</strong> support@myshop.com</p>
+      <p><strong>Working Hours:</strong> Mon – Sat: 9:00 AM – 7:00 PM</p>
+
+      <!-- Social Media -->
+      <div class="social-links">
+        <a href="#"><ion-icon name="logo-facebook" style="height: 40px;width: 30px;"></ion-icon></a>
+        <a href="#"><ion-icon name="logo-twitter" style="height: 40px;width: 30px;"></ion-icon></a>
+        <a href="#"><ion-icon name="logo-instagram" style="height: 40px;width: 30px;"></ion-icon></a>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <form class="contact-form">
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Your Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required />
+      </div>
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+      </div>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+
+    const user = JSON.parse(localStorage.getItem("loggedInUser")) || { name: 'Guest', email: '' };
+    document.getElementById("cartCount").innerText = (JSON.parse(localStorage.getItem("allCartItems")) || []).length;
+    document.getElementById("cartIcon").addEventListener("click", () => window.location.href = './cartItems.html');
+    document.getElementById("welcomeUser").innerText = `Welcome ${user.email.split('@')[0] || 'Guest'}`;
+    document.getElementById("profileName").innerText = user.email.split('@')[0] || 'Guest';
+
+    document.getElementById("profileIcon").addEventListener("click", () => {
+        const dropdown = document.getElementById("profileDropdown");
+        dropdown.style.display = dropdown.style.display === "flex" ? "none" : "flex";
+    });
+
+    function logoutUser() {
+        localStorage.removeItem("loggedInUser");
+        location.href = "./login.html";
+    }
+
+    async function getData() {
+        const res = await fetch("https://fakestoreapi.com/products");
+        const mainData = await res.json();
+        const productCardsContainer = document.getElementById("productCardsContainer");
+
+        mainData.forEach(product => {
+            let productCardDiv = document.createElement("div");
+            productCardDiv.className = "card";
+            productCardDiv.setAttribute("data-aos", "flip-left");
+            productCardDiv.innerHTML = `
+                <img src="${product.image}" alt="${product.title}">
+                <p>${product.title}</p>
+                <button>Add to Cart</button>
+            `;
+            productCardDiv.querySelector("button").addEventListener("click", () => {
+                let allCartItems = JSON.parse(localStorage.getItem("allCartItems")) || [];
+                allCartItems.push(product);
+                localStorage.setItem("allCartItems", JSON.stringify(allCartItems));
+                document.getElementById("cartCount").innerText = allCartItems.length;
+                alert("Item added to cart successfully!");
+            });
+            productCardsContainer.appendChild(productCardDiv);
+        });
+    }
+    getData();
+
+    let currentIndex = 0;
+    const slides = document.querySelector('.slides');
+    const totalSlides = slides.children.length;
+    setInterval(() => {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }, 3000);
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+        document.querySelector(".nav-right").classList.toggle("active");
+    });
+</script>
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
+
+
+

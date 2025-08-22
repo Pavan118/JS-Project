@@ -1,0 +1,191 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Success</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #80deea);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    img {
+      width: 200px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: green;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background-color: #00796b;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+  </style>
+</head>
+<body>
+  <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" alt="Success"/>
+  <h1>Payment Successful!</h1>
+  <p>Your order has been placed successfully.</p>
+  <button onclick="goBack()">Go to Dashboard</button>
+
+  <script>
+    // Clear cart on success page
+    localStorage.removeItem("allCartItems");
+
+    function goBack() {
+      window.location.href = "dashboard.html";
+    }
+  </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Success</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #80deea);
+      text-align: center;
+    }
+
+    img.success-icon {
+      width: 100px;
+      margin: 20px auto;
+    }
+
+    h1 {
+      color: green;
+      margin-bottom: 10px;
+    }
+
+    .order-summary {
+      margin-top: 30px;
+    }
+
+    table {
+      margin: 0 auto;
+      width: 90%;
+      max-width: 800px;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #0097a7;
+      color: white;
+    }
+
+    img.product-img {
+      width: 60px;
+      height: auto;
+    }
+
+    .total {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 30px;
+      background-color: #00796b;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+  </style>
+</head>
+<body>
+  <img class="success-icon" src="https://cdn-icons-png.flaticon.com/512/845/845646.png" alt="Success"/>
+  <h1>Payment Successful!</h1>
+  <p>Your order has been placed successfully.</p>
+
+  <div class="order-summary">
+    <h2>Order Summary</h2>
+    <table id="orderTable">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Title</th>
+          <th>Image</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="total" id="totalPrice"></div>
+  </div>
+
+  <button onclick="goBack()">Go to Dashboard</button>
+
+  <script>
+    const orderData = JSON.parse(localStorage.getItem("allCartItems")) || [];
+    const tbody = document.querySelector("#orderTable tbody");
+    const totalPriceDiv = document.getElementById("totalPrice");
+
+    let total = 0;
+
+    orderData.forEach((item, index) => {
+      total += item.price;
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${index + 1}</td>
+        <td>${item.title}</td>
+        <td><img src="${item.image}" class="product-img"/></td>
+        <td>${item.price} Rs</td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    totalPriceDiv.innerText = `Total Amount: ₹${total}`;
+
+    // Clear cart after displaying
+    localStorage.removeItem("allCartItems");
+
+    function goBack() {
+      window.location.href = "dashboard.html";
+    }
+  </script>
+</body>
+</html>
+
